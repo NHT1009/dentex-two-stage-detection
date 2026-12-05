@@ -1,0 +1,69 @@
+
+===== 2026-11-29 16:25:04.093508 | D:\GroupProject\.venv\Scripts\python.exe -u D:\GroupProject\03_train_stage2.py --model caformer --epochs 30 --batch_size 16 --grad_accum 2 =====
+[gpu] using CUDA:0 NVIDIA GeForce RTX 3060 Laptop GPU | torch 2.11.0+cu128 (CUDA 12.8) | VRAM free 5.0/6.0 GB
+[stage2] train class counts: {'Healthy': np.int64(5127), 'Caries': np.int64(4668), 'Deep Caries': np.int64(1125), 'Periapical Lesion': np.int64(312), 'Impacted': np.int64(1248)}
+[stage2] val   class counts: {'Healthy': np.int64(1191), 'Caries': np.int64(382), 'Deep Caries': np.int64(83), 'Periapical Lesion': np.int64(38), 'Impacted': np.int64(124)}
+[stage2] class weights (alpha): [0.487, 0.511, 1.04, 1.975, 0.987]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+D:\GroupProject\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Admin\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+D:\GroupProject\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Admin\.cache\huggingface\hub\models--timm--caformer_s36.sail_in22k_ft_in1k. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[stage2] ep   1 loss 0.3472 | val acc 0.7195 mF1 0.6354 wF1 0.7353 AUC 0.8966 (230s)
+[stage2] ep   2 loss 0.1973 | val acc 0.7607 mF1 0.6755 wF1 0.7713 AUC 0.9224 (180s)
+[stage2] ep   3 loss 0.1364 | val acc 0.8058 mF1 0.7047 wF1 0.8040 AUC 0.9176 (181s)
+[stage2] ep   4 loss 0.1040 | val acc 0.8130 mF1 0.7353 wF1 0.8174 AUC 0.9375 (181s)
+[stage2] ep   5 loss 0.0771 | val acc 0.7981 mF1 0.7072 wF1 0.8027 AUC 0.9328 (181s)
+[stage2] ep   6 loss 0.0582 | val acc 0.7981 mF1 0.7061 wF1 0.8038 AUC 0.9305 (182s)
+[stage2] ep   7 loss 0.0492 | val acc 0.8454 mF1 0.7176 wF1 0.8376 AUC 0.9232 (183s)
+[stage2] ep   8 loss 0.0381 | val acc 0.8278 mF1 0.7584 wF1 0.8328 AUC 0.9331 (183s)
+[stage2] ep   9 loss 0.0327 | val acc 0.8256 mF1 0.7261 wF1 0.8281 AUC 0.9267 (187s)
+[stage2] ep  10 loss 0.0289 | val acc 0.8300 mF1 0.7422 wF1 0.8338 AUC 0.9395 (186s)
+[stage2] ep  11 loss 0.0218 | val acc 0.8531 mF1 0.7464 wF1 0.8485 AUC 0.9417 (185s)
+[stage2] ep  12 loss 0.0192 | val acc 0.8388 mF1 0.7449 wF1 0.8396 AUC 0.9275 (186s)
+[stage2] ep  13 loss 0.0168 | val acc 0.8520 mF1 0.7288 wF1 0.8451 AUC 0.9364 (186s)
+[stage2] ep  14 loss 0.0122 | val acc 0.8526 mF1 0.7659 wF1 0.8523 AUC 0.9454 (186s)
+[stage2] ep  15 loss 0.0103 | val acc 0.8460 mF1 0.7232 wF1 0.8380 AUC 0.9359 (186s)
+[stage2] ep  16 loss 0.0070 | val acc 0.8619 mF1 0.7572 wF1 0.8592 AUC 0.9406 (186s)
+[stage2] ep  17 loss 0.0078 | val acc 0.8531 mF1 0.7392 wF1 0.8500 AUC 0.9337 (186s)
+[stage2] ep  18 loss 0.0047 | val acc 0.8471 mF1 0.7471 wF1 0.8449 AUC 0.9326 (186s)
+[stage2] ep  19 loss 0.0034 | val acc 0.8520 mF1 0.7557 wF1 0.8498 AUC 0.9348 (186s)
+[stage2] ep  20 loss 0.0033 | val acc 0.8608 mF1 0.7533 wF1 0.8552 AUC 0.9250 (186s)
+[stage2] ep  21 loss 0.0018 | val acc 0.8531 mF1 0.7438 wF1 0.8478 AUC 0.9255 (187s)
+[stage2] ep  22 loss 0.0015 | val acc 0.8542 mF1 0.7532 wF1 0.8504 AUC 0.9292 (188s)
+[stage2] early stopping at epoch 22 (best epoch 14)
+                   precision    recall  f1-score   support
+
+          Healthy     0.9167    0.8959    0.9062      1191
+           Caries     0.6802    0.7906    0.7312       382
+      Deep Caries     0.8519    0.5542    0.6715        83
+Periapical Lesion     0.9000    0.4737    0.6207        38
+         Impacted     0.8603    0.9435    0.9000       124
+
+         accuracy                         0.8526      1818
+        macro avg     0.8418    0.7316    0.7659      1818
+     weighted avg     0.8598    0.8526    0.8523      1818
+
+
+     timestamp: 2026-11-29T17:34:01
+         model: caformer
+     timm_name: caformer_s36.sail_in22k_ft_in1k
+       weights: D:\GroupProject\runs\stage2\caformer\best.pt
+      img_size: 224
+    epochs_run: 22
+    best_epoch: 14
+          loss: focal
+    batch_size: 16
+    grad_accum: 2
+         split: val
+      Accuracy: 0.8526
+      Macro_F1: 0.7659
+   Weighted_F1: 0.8523
+     Macro_AUC: 0.9454
+      Params_M: 37.26
+    Latency_ms: 25.69
+  train_minutes: 68.5
+           gpu: NVIDIA GeForce RTX 3060 Laptop GPU
+[log] appended results to D:\GroupProject\results\stage2_benchmark.csv

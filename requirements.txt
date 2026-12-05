@@ -1,0 +1,30 @@
+# Python 3.11 (64-bit). Versions below were installed together and smoke-tested end-to-end
+# (01 -> 02 yolo26/rfdetr/dfine -> 02b -> 03 -> 04) on 2026-11-29.
+#
+# STEP 1 — install PyTorch with CUDA FIRST (not from this file):
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+#   (verified on RTX 3060 Laptop, driver 572.83 / CUDA 12.8; newest build on the cu128 index)
+# STEP 2 — pip install -r requirements.txt
+
+# --- Stage 1 detectors ---
+ultralytics==8.4.220          # YOLO26 / YOLO12
+rfdetr[train]==1.12.1         # RF-DETR (DINOv2) + training extras (pytorch-lightning, supervision)
+transformers==5.24.1          # D-FINE (DFineForObjectDetection)
+huggingface_hub               # model download + `hf` CLI for the dataset
+
+# --- Stage 2 classifiers ---
+timm==1.0.31                  # ConvNeXt-V2, SwinV2, CAFormer, EVA-02
+
+# --- data / augmentation / evaluation ---
+albumentations==2.0.8
+opencv-python>=4.10
+pycocotools==2.0.11
+scikit-learn==1.9.1
+scipy==1.17.1
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+pyyaml==6.0.4
+tqdm==4.70.1
+pillow

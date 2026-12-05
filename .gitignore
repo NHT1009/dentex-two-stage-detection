@@ -1,0 +1,36 @@
+# Môi trường
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dữ liệu (DENTEX ~26 GB, giấy phép CC BY-NC-SA: tải lại theo README)
+data/*
+!data/splits.csv
+
+# Checkpoint / trọng số (lớn, file >100 MB bị GitHub chặn) -> đăng qua GitHub Releases
+*.pt
+*.pth
+*.safetensors
+*.onnx
+runs/*
+!runs/stage1/
+runs/stage1/*
+!runs/stage1/yolo26/
+runs/stage1/yolo26/*
+!runs/stage1/yolo26/results.csv
+!runs/stage1/yolo26/results.png
+!runs/stage1/yolo26/args.yaml
+
+# Bản hướng dẫn cũ (đã gộp vào README.md)
+README_VI.md
+
+# Khác
+.claude/
+*.log.tmp
+Thumbs.db
+desktop.ini
+
+# Ảnh đầu ra của predict.py
+predict_out/

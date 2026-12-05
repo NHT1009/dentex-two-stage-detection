@@ -1,0 +1,4 @@
+timestamp,model,variant,weights,img_size,epochs,batch_size,split,mAP50,mAP50_95,Precision,Recall,F1,Params_M,Latency_ms,train_minutes,gpu
+2026-11-29T12:27:02,yolo26,yolo26s.pt,D:\GroupProject\runs\stage1\yolo26\weights\best.pt,1024.0,40,4,val,0.9446,0.5109,0.9109,0.9569,0.9333,9.97,13.7,20.1,NVIDIA GeForce RTX 3060 Laptop GPU
+2026-11-29T13:05:12,rfdetr,medium,D:\GroupProject\runs\stage1\rfdetr\checkpoint_best_total.pth,,40,2,val,0.9405,0.5083,0.7997,0.9536,0.8699,33.48,53.5,37.7,NVIDIA GeForce RTX 3060 Laptop GPU
+2026-11-29T13:39:23,dfine,ustc-community/dfine-small-coco,D:\GroupProject\runs\stage1\dfine\best,640.0,40,2,val,0.9427,0.5244,0.634,0.9731,0.7678,10.25,72.2,33.7,NVIDIA GeForce RTX 3060 Laptop GPU

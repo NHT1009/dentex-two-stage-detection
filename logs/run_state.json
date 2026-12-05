@@ -1,0 +1,74 @@
+{
+  "01_prepare": {
+    "status": "done",
+    "started": "2026-11-29T11:44:22",
+    "cmd": "D:\\GroupProject\\01_prepare_data.py",
+    "attempt": 1,
+    "minutes": 2.7,
+    "finished": "2026-11-29T11:47:01"
+  },
+  "02_yolo26": {
+    "status": "done",
+    "started": "2026-11-29T12:05:31",
+    "cmd": "D:\\GroupProject\\02_train_stage1.py --model yolo26 --epochs 40 --batch_size 4",
+    "attempt": 1,
+    "minutes": 21.5,
+    "finished": "2026-11-29T12:27:04"
+  },
+  "02_rfdetr": {
+    "status": "done",
+    "started": "2026-11-29T12:27:04",
+    "cmd": "D:\\GroupProject\\02_train_stage1.py --model rfdetr --epochs 40 --batch_size 2 --grad_accum 8",
+    "attempt": 1,
+    "minutes": 38.2,
+    "finished": "2026-11-29T13:05:13"
+  },
+  "02_dfine": {
+    "status": "done",
+    "started": "2026-11-29T13:05:13",
+    "cmd": "D:\\GroupProject\\02_train_stage1.py --model dfine --epochs 40 --batch_size 2 --grad_accum 4",
+    "attempt": 1,
+    "minutes": 34.2,
+    "finished": "2026-11-29T13:39:24"
+  },
+  "02b_mine": {
+    "status": "done",
+    "started": "2026-11-29T13:39:24",
+    "cmd": "D:\\GroupProject\\02b_mine_healthy_crops.py",
+    "attempt": 1,
+    "minutes": 3.4,
+    "finished": "2026-11-29T13:42:46"
+  },
+  "03_convnextv2": {
+    "status": "done",
+    "started": "2026-11-29T13:42:46",
+    "cmd": "D:\\GroupProject\\03_train_stage2.py --model convnextv2 --epochs 30 --batch_size 32 --grad_accum 1",
+    "attempt": 1,
+    "minutes": 42.4,
+    "finished": "2026-11-29T14:25:13"
+  },
+  "03_swinv2": {
+    "status": "done",
+    "started": "2026-11-29T14:25:13",
+    "cmd": "D:\\GroupProject\\03_train_stage2.py --model swinv2 --grad_ckpt --epochs 30 --batch_size 8 --grad_accum 4",
+    "attempt": 1,
+    "minutes": 119.8,
+    "finished": "2026-11-29T16:25:04"
+  },
+  "03_caformer": {
+    "status": "done",
+    "started": "2026-11-29T16:25:04",
+    "cmd": "D:\\GroupProject\\03_train_stage2.py --model caformer --epochs 30 --batch_size 16 --grad_accum 2",
+    "attempt": 1,
+    "minutes": 69.0,
+    "finished": "2026-11-29T17:34:03"
+  },
+  "04_eval": {
+    "status": "done",
+    "started": "2026-11-29T17:34:03",
+    "cmd": "D:\\GroupProject\\04_evaluate_end2end.py",
+    "attempt": 1,
+    "minutes": 10.4,
+    "finished": "2026-11-29T17:44:25"
+  }
+}

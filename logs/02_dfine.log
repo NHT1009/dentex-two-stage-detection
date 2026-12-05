@@ -1,0 +1,115 @@
+
+===== 2026-11-29 13:05:13.672910 | D:\GroupProject\.venv\Scripts\python.exe -u D:\GroupProject\02_train_stage1.py --model dfine --epochs 40 --batch_size 2 --grad_accum 4 =====
+[gpu] using CUDA:0 NVIDIA GeForce RTX 3060 Laptop GPU | torch 2.11.0+cu128 (CUDA 12.8) | VRAM free 5.0/6.0 GB
+[stage1] model=dfine variant=ustc-community/dfine-small-coco epochs=40 batch=2 img_size=640 device=cuda
+W1129 13:05:19.484000 4448 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/764 [00:00<?, ?it/s]Loading weights: 100%|██████████| 764/764 [00:00<00:00, 10824.41it/s]
+[transformers] [1mDFineForObjectDetection LOAD REPORT[0m from: ustc-community/dfine-small-coco
+Key                                        | Status   |                                                                                         
+-------------------------------------------+----------+-----------------------------------------------------------------------------------------
+model.denoising_class_embed.weight         | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([33, 256])
+model.enc_score_head.bias                  | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([32])          
+model.decoder.class_embed.{0, 1, 2}.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80]) vs model:torch.Size([32])          
+model.decoder.class_embed.{0, 1, 2}.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([32, 256])
+model.enc_score_head.weight                | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([80, 256]) vs model:torch.Size([32, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+W1129 13:05:27.345000 8444 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 13:05:33.334000 5140 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 13:05:39.489000 19036 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 13:05:45.895000 12136 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[dfine] epoch 1/40 loss 34.4218 (88s)
+[dfine] epoch 2/40 loss 31.3904 (38s)
+[dfine]   val mAP50 0.0001 mAP50:95 0.0000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 14.74it/s]
+[dfine] epoch 3/40 loss 25.6368 (39s)
+[dfine] epoch 4/40 loss 22.6848 (40s)
+[dfine]   val mAP50 0.0546 mAP50:95 0.0259
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 11.58it/s]
+[dfine] epoch 5/40 loss 21.4951 (39s)
+[dfine] epoch 6/40 loss 20.6145 (40s)
+[dfine]   val mAP50 0.2335 mAP50:95 0.1144
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 16.60it/s]
+[dfine] epoch 7/40 loss 19.9393 (38s)
+[dfine] epoch 8/40 loss 19.4816 (39s)
+[dfine]   val mAP50 0.3981 mAP50:95 0.2033
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 14.10it/s]
+[dfine] epoch 9/40 loss 19.1723 (39s)
+[dfine] epoch 10/40 loss 18.8089 (41s)
+[dfine]   val mAP50 0.5734 mAP50:95 0.2935
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 12.89it/s]
+[dfine] epoch 11/40 loss 18.4468 (40s)
+[dfine] epoch 12/40 loss 18.1852 (39s)
+[dfine]   val mAP50 0.7149 mAP50:95 0.3702
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 14.26it/s]
+[dfine] epoch 13/40 loss 17.7121 (39s)
+[dfine] epoch 14/40 loss 17.0697 (39s)
+[dfine]   val mAP50 0.8487 mAP50:95 0.4410
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 12.38it/s]
+[dfine] epoch 15/40 loss 16.7138 (39s)
+[dfine] epoch 16/40 loss 16.4201 (40s)
+[dfine]   val mAP50 0.8944 mAP50:95 0.4836
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 14.56it/s]
+[dfine] epoch 17/40 loss 16.1638 (39s)
+[dfine] epoch 18/40 loss 15.9094 (40s)
+[dfine]   val mAP50 0.9202 mAP50:95 0.5039
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 16.21it/s]
+[dfine] epoch 19/40 loss 15.6844 (39s)
+[dfine] epoch 20/40 loss 15.5157 (40s)
+[dfine]   val mAP50 0.9274 mAP50:95 0.5003
+[dfine] epoch 21/40 loss 15.3509 (39s)
+[dfine] epoch 22/40 loss 15.3425 (39s)
+[dfine]   val mAP50 0.9325 mAP50:95 0.5145
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 16.75it/s]
+[dfine] epoch 23/40 loss 15.2074 (39s)
+[dfine] epoch 24/40 loss 15.1694 (38s)
+[dfine]   val mAP50 0.9346 mAP50:95 0.5146
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 13.60it/s]
+[dfine] epoch 25/40 loss 15.0878 (40s)
+[dfine] epoch 26/40 loss 14.9591 (39s)
+[dfine]   val mAP50 0.9392 mAP50:95 0.5233
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 15.41it/s]
+[dfine] epoch 27/40 loss 14.9228 (39s)
+[dfine] epoch 28/40 loss 14.8817 (39s)
+[dfine]   val mAP50 0.9431 mAP50:95 0.5204
+[dfine] epoch 29/40 loss 14.8812 (39s)
+[dfine] epoch 30/40 loss 14.7743 (40s)
+[dfine]   val mAP50 0.9427 mAP50:95 0.5244
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 16.20it/s]
+[dfine] epoch 31/40 loss 14.8120 (39s)
+[dfine] epoch 32/40 loss 14.7342 (39s)
+[dfine]   val mAP50 0.9447 mAP50:95 0.5237
+[dfine] epoch 33/40 loss 14.7553 (39s)
+[dfine] epoch 34/40 loss 14.7120 (38s)
+[dfine]   val mAP50 0.9431 mAP50:95 0.5231
+[dfine] epoch 35/40 loss 14.6827 (40s)
+[dfine] epoch 36/40 loss 14.6807 (40s)
+[dfine]   val mAP50 0.9436 mAP50:95 0.5239
+[dfine] epoch 37/40 loss 14.6630 (39s)
+[dfine] epoch 38/40 loss 14.6615 (39s)
+[dfine]   val mAP50 0.9441 mAP50:95 0.5238
+[dfine] epoch 39/40 loss 14.6774 (39s)
+[dfine] epoch 40/40 loss 14.6522 (39s)
+[dfine]   val mAP50 0.9427 mAP50:95 0.5242
+[stage1] best weights: D:\GroupProject\runs\stage1\dfine\best
+Loading weights:   0%|          | 0/764 [00:00<?, ?it/s]Loading weights: 100%|██████████| 764/764 [00:00<00:00, 11421.41it/s]
+eval:   0%|          | 0/107 [00:00<?, ?it/s]eval:   1%|          | 1/107 [00:00<00:28,  3.69it/s]eval:   2%|▏         | 2/107 [00:00<00:21,  4.90it/s]eval:   3%|▎         | 3/107 [00:00<00:19,  5.47it/s]eval:   4%|▎         | 4/107 [00:00<00:19,  5.33it/s]eval:   5%|▍         | 5/107 [00:00<00:20,  5.10it/s]eval:   6%|▌         | 6/107 [00:01<00:19,  5.21it/s]eval:   7%|▋         | 7/107 [00:01<00:18,  5.37it/s]eval:   7%|▋         | 8/107 [00:01<00:18,  5.33it/s]eval:   8%|▊         | 9/107 [00:01<00:18,  5.38it/s]eval:   9%|▉         | 10/107 [00:01<00:17,  5.58it/s]eval:  10%|█         | 11/107 [00:02<00:17,  5.61it/s]eval:  11%|█         | 12/107 [00:02<00:17,  5.29it/s]eval:  12%|█▏        | 13/107 [00:02<00:17,  5.30it/s]eval:  13%|█▎        | 14/107 [00:02<00:17,  5.18it/s]eval:  14%|█▍        | 15/107 [00:02<00:17,  5.23it/s]eval:  15%|█▍        | 16/107 [00:03<00:17,  5.19it/s]eval:  16%|█▌        | 17/107 [00:03<00:17,  5.24it/s]eval:  17%|█▋        | 18/107 [00:03<00:17,  5.15it/s]eval:  18%|█▊        | 19/107 [00:03<00:17,  5.14it/s]eval:  19%|█▊        | 20/107 [00:03<00:17,  5.09it/s]eval:  20%|█▉        | 21/107 [00:03<00:15,  5.60it/s]eval:  21%|██        | 22/107 [00:04<00:15,  5.63it/s]eval:  21%|██▏       | 23/107 [00:04<00:15,  5.49it/s]eval:  22%|██▏       | 24/107 [00:04<00:15,  5.48it/s]eval:  23%|██▎       | 25/107 [00:04<00:14,  5.59it/s]eval:  24%|██▍       | 26/107 [00:04<00:14,  5.52it/s]eval:  25%|██▌       | 27/107 [00:05<00:14,  5.44it/s]eval:  26%|██▌       | 28/107 [00:05<00:13,  5.69it/s]eval:  27%|██▋       | 29/107 [00:05<00:13,  5.85it/s]eval:  28%|██▊       | 30/107 [00:05<00:12,  5.92it/s]eval:  29%|██▉       | 31/107 [00:05<00:13,  5.68it/s]eval:  30%|██▉       | 32/107 [00:05<00:12,  6.21it/s]eval:  31%|███       | 33/107 [00:06<00:11,  6.54it/s]eval:  32%|███▏      | 34/107 [00:06<00:10,  6.65it/s]eval:  34%|███▎      | 36/107 [00:06<00:08,  8.31it/s]eval:  35%|███▍      | 37/107 [00:06<00:08,  7.84it/s]eval:  36%|███▌      | 38/107 [00:06<00:09,  7.20it/s]eval:  36%|███▋      | 39/107 [00:06<00:09,  6.89it/s]eval:  37%|███▋      | 40/107 [00:06<00:09,  7.27it/s]eval:  38%|███▊      | 41/107 [00:07<00:09,  7.09it/s]eval:  39%|███▉      | 42/107 [00:07<00:08,  7.54it/s]eval:  41%|████      | 44/107 [00:07<00:07,  8.40it/s]eval:  42%|████▏     | 45/107 [00:07<00:07,  8.20it/s]eval:  43%|████▎     | 46/107 [00:07<00:07,  7.82it/s]eval:  44%|████▍     | 47/107 [00:07<00:08,  7.27it/s]eval:  45%|████▍     | 48/107 [00:07<00:08,  7.29it/s]eval:  46%|████▌     | 49/107 [00:08<00:07,  7.69it/s]eval:  47%|████▋     | 50/107 [00:08<00:07,  7.35it/s]eval:  48%|████▊     | 51/107 [00:08<00:08,  6.68it/s]eval:  49%|████▊     | 52/107 [00:08<00:08,  6.64it/s]eval:  50%|████▉     | 53/107 [00:08<00:08,  6.60it/s]eval:  50%|█████     | 54/107 [00:08<00:08,  6.20it/s]eval:  51%|█████▏    | 55/107 [00:09<00:08,  6.29it/s]eval:  52%|█████▏    | 56/107 [00:09<00:07,  6.66it/s]eval:  53%|█████▎    | 57/107 [00:09<00:07,  6.54it/s]eval:  54%|█████▍    | 58/107 [00:09<00:07,  6.62it/s]eval:  55%|█████▌    | 59/107 [00:09<00:07,  6.74it/s]eval:  56%|█████▌    | 60/107 [00:09<00:07,  6.69it/s]eval:  57%|█████▋    | 61/107 [00:09<00:07,  6.28it/s]eval:  58%|█████▊    | 62/107 [00:10<00:07,  6.30it/s]eval:  59%|█████▉    | 63/107 [00:10<00:07,  6.23it/s]eval:  60%|█████▉    | 64/107 [00:10<00:06,  6.15it/s]eval:  61%|██████    | 65/107 [00:10<00:06,  6.61it/s]eval:  62%|██████▏   | 66/107 [00:10<00:06,  6.70it/s]eval:  63%|██████▎   | 67/107 [00:10<00:06,  6.39it/s]eval:  64%|██████▎   | 68/107 [00:11<00:06,  6.31it/s]eval:  64%|██████▍   | 69/107 [00:11<00:06,  6.04it/s]eval:  65%|██████▌   | 70/107 [00:11<00:06,  6.03it/s]eval:  66%|██████▋   | 71/107 [00:11<00:05,  6.82it/s]eval:  67%|██████▋   | 72/107 [00:11<00:05,  6.46it/s]eval:  68%|██████▊   | 73/107 [00:11<00:05,  6.34it/s]eval:  69%|██████▉   | 74/107 [00:12<00:05,  6.23it/s]eval:  70%|███████   | 75/107 [00:12<00:05,  6.16it/s]eval:  71%|███████   | 76/107 [00:12<00:05,  5.53it/s]eval:  72%|███████▏  | 77/107 [00:12<00:05,  5.31it/s]eval:  73%|███████▎  | 78/107 [00:12<00:04,  5.82it/s]eval:  74%|███████▍  | 79/107 [00:12<00:05,  5.45it/s]eval:  75%|███████▍  | 80/107 [00:13<00:04,  5.48it/s]eval:  76%|███████▌  | 81/107 [00:13<00:04,  5.34it/s]eval:  77%|███████▋  | 82/107 [00:13<00:04,  5.25it/s]eval:  78%|███████▊  | 83/107 [00:13<00:04,  5.22it/s]eval:  79%|███████▊  | 84/107 [00:13<00:04,  5.29it/s]eval:  79%|███████▉  | 85/107 [00:14<00:04,  5.16it/s]eval:  80%|████████  | 86/107 [00:14<00:04,  5.11it/s]eval:  81%|████████▏ | 87/107 [00:14<00:03,  5.26it/s]eval:  82%|████████▏ | 88/107 [00:14<00:03,  5.13it/s]eval:  83%|████████▎ | 89/107 [00:14<00:03,  5.44it/s]eval:  84%|████████▍ | 90/107 [00:15<00:03,  5.36it/s]eval:  85%|████████▌ | 91/107 [00:15<00:02,  5.61it/s]eval:  86%|████████▌ | 92/107 [00:15<00:02,  5.40it/s]eval:  87%|████████▋ | 93/107 [00:15<00:02,  5.19it/s]eval:  88%|████████▊ | 94/107 [00:15<00:02,  5.20it/s]eval:  89%|████████▉ | 95/107 [00:15<00:02,  5.47it/s]eval:  90%|████████▉ | 96/107 [00:16<00:02,  5.40it/s]eval:  91%|█████████ | 97/107 [00:16<00:01,  5.63it/s]eval:  92%|█████████▏| 98/107 [00:16<00:01,  5.78it/s]eval:  93%|█████████▎| 99/107 [00:16<00:01,  6.24it/s]eval:  93%|█████████▎| 100/107 [00:16<00:01,  5.99it/s]eval:  94%|█████████▍| 101/107 [00:16<00:01,  5.95it/s]eval:  96%|█████████▋| 103/107 [00:17<00:00,  6.51it/s]eval:  97%|█████████▋| 104/107 [00:17<00:00,  6.93it/s]eval:  98%|█████████▊| 105/107 [00:17<00:00,  6.81it/s]eval:  99%|█████████▉| 106/107 [00:17<00:00,  6.82it/s]eval: 100%|██████████| 107/107 [00:17<00:00,  7.09it/s]                                                       
+     timestamp: 2026-11-29T13:39:23
+         model: dfine
+       variant: ustc-community/dfine-small-coco
+       weights: D:\GroupProject\runs\stage1\dfine\best
+      img_size: 640
+        epochs: 40
+    batch_size: 2
+         split: val
+         mAP50: 0.9427
+      mAP50_95: 0.5244
+     Precision: 0.634
+        Recall: 0.9731
+            F1: 0.7678
+      Params_M: 10.25
+    Latency_ms: 72.2
+  train_minutes: 33.7
+           gpu: NVIDIA GeForce RTX 3060 Laptop GPU
+[log] appended results to D:\GroupProject\results\stage1_benchmark.csv

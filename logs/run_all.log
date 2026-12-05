@@ -1,0 +1,44 @@
+[2026-11-29 11:44:22] ===== run_all bắt đầu | python: D:\GroupProject\.venv\Scripts\python.exe
+[2026-11-29 11:44:22] START 01_prepare (lần 1): D:\GroupProject\01_prepare_data.py  -> log: logs\01_prepare.log
+[2026-11-29 11:47:01] DONE  01_prepare sau 2.7 phút
+[2026-11-29 11:47:01] ===== run_all kết thúc. Tóm tắt:
+[2026-11-29 11:47:01]    01_prepare      done     2.7
+[2026-11-29 11:47:01]    02_yolo26       pending  
+[2026-11-29 11:47:01]    02_rfdetr       pending  
+[2026-11-29 11:47:01]    02_dfine        pending  
+[2026-11-29 11:47:01]    02b_mine        pending  
+[2026-11-29 11:47:01]    03_convnextv2   pending  
+[2026-11-29 11:47:01]    03_swinv2       pending  
+[2026-11-29 11:47:01]    03_caformer     pending  
+[2026-11-29 11:47:01]    04_eval         pending  
+[2026-11-29 11:48:50] ===== run_all bắt đầu | python: D:\GroupProject\.venv\Scripts\python.exe
+[2026-11-29 11:48:50] SKIP  01_prepare (đã xong)
+[2026-11-29 11:48:50] START 02_yolo26 (lần 1): D:\GroupProject\02_train_stage1.py --model yolo26 --batch_size 4  -> log: logs\02_yolo26.log
+[2026-11-29 12:05:31] ===== run_all bắt đầu | python: D:\GroupProject\.venv\Scripts\python.exe
+[2026-11-29 12:05:31] SKIP  01_prepare (đã xong)
+[2026-11-29 12:05:31] START 02_yolo26 (lần 1): D:\GroupProject\02_train_stage1.py --model yolo26 --epochs 40 --batch_size 4  -> log: logs\02_yolo26.log
+[2026-11-29 12:27:04] DONE  02_yolo26 sau 21.5 phút
+[2026-11-29 12:27:04] START 02_rfdetr (lần 1): D:\GroupProject\02_train_stage1.py --model rfdetr --epochs 40 --batch_size 2 --grad_accum 8  -> log: logs\02_rfdetr.log
+[2026-11-29 13:05:13] DONE  02_rfdetr sau 38.2 phút
+[2026-11-29 13:05:13] START 02_dfine (lần 1): D:\GroupProject\02_train_stage1.py --model dfine --epochs 40 --batch_size 2 --grad_accum 4  -> log: logs\02_dfine.log
+[2026-11-29 13:39:24] DONE  02_dfine sau 34.2 phút
+[2026-11-29 13:39:24] START 02b_mine (lần 1): D:\GroupProject\02b_mine_healthy_crops.py  -> log: logs\02b_mine.log
+[2026-11-29 13:42:46] DONE  02b_mine sau 3.4 phút
+[2026-11-29 13:42:46] START 03_convnextv2 (lần 1): D:\GroupProject\03_train_stage2.py --model convnextv2 --epochs 30 --batch_size 32 --grad_accum 1  -> log: logs\03_convnextv2.log
+[2026-11-29 14:25:13] DONE  03_convnextv2 sau 42.4 phút
+[2026-11-29 14:25:13] START 03_swinv2 (lần 1): D:\GroupProject\03_train_stage2.py --model swinv2 --grad_ckpt --epochs 30 --batch_size 8 --grad_accum 4  -> log: logs\03_swinv2.log
+[2026-11-29 16:25:04] DONE  03_swinv2 sau 119.8 phút
+[2026-11-29 16:25:04] START 03_caformer (lần 1): D:\GroupProject\03_train_stage2.py --model caformer --epochs 30 --batch_size 16 --grad_accum 2  -> log: logs\03_caformer.log
+[2026-11-29 17:34:03] DONE  03_caformer sau 69.0 phút
+[2026-11-29 17:34:03] START 04_eval (lần 1): D:\GroupProject\04_evaluate_end2end.py  -> log: logs\04_eval.log
+[2026-11-29 17:44:25] DONE  04_eval sau 10.4 phút
+[2026-11-29 17:44:25] ===== run_all kết thúc. Tóm tắt:
+[2026-11-29 17:44:25]    01_prepare      done     2.7
+[2026-11-29 17:44:25]    02_yolo26       done     21.5
+[2026-11-29 17:44:25]    02_rfdetr       done     38.2
+[2026-11-29 17:44:25]    02_dfine        done     34.2
+[2026-11-29 17:44:25]    02b_mine        done     3.4
+[2026-11-29 17:44:25]    03_convnextv2   done     42.4
+[2026-11-29 17:44:25]    03_swinv2       done     119.8
+[2026-11-29 17:44:25]    03_caformer     done     69.0
+[2026-11-29 17:44:25]    04_eval         done     10.4

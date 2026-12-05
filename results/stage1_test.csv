@@ -1,0 +1,7 @@
+model,variant,fdi_postprocess,mAP50,mAP50_95,Precision,Recall,F1,Params_M,Latency_ms
+yolo26,yolo26s.pt,False,0.9383,0.5294,0.9096,0.9416,0.9254,9.97,13.7
+yolo26,yolo26s.pt,True,0.872,0.4899,0.9088,0.9091,0.909,9.97,13.7
+rfdetr,medium,False,0.9407,0.5194,0.8017,0.949,0.8692,33.48,53.5
+rfdetr,medium,True,0.8274,0.4474,0.8692,0.8756,0.8724,33.48,53.5
+dfine,ustc-community/dfine-small-coco,False,0.9504,0.543,0.6387,0.9759,0.7721,10.25,72.2
+dfine,ustc-community/dfine-small-coco,True,0.9172,0.52,0.9209,0.937,0.9289,10.25,72.2

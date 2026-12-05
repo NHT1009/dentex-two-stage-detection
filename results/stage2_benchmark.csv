@@ -1,0 +1,4 @@
+timestamp,model,timm_name,weights,img_size,epochs_run,best_epoch,loss,batch_size,grad_accum,split,Accuracy,Macro_F1,Weighted_F1,Macro_AUC,Params_M,Latency_ms,train_minutes,gpu
+2026-11-29T14:24:32,convnextv2,convnextv2_tiny.fcmae_ft_in22k_in1k,D:\GroupProject\runs\stage2\convnextv2\best.pt,224,23,15,focal,32,1,val,0.8421,0.7438,0.842,0.9351,27.87,11.64,41.5,NVIDIA GeForce RTX 3060 Laptop GPU
+2026-11-29T16:25:02,swinv2,swinv2_base_window12to16_192to256.ms_in22k_ft_in1k,D:\GroupProject\runs\stage2\swinv2\best.pt,256,13,5,focal,8,4,val,0.8416,0.7708,0.8397,0.9433,86.9,39.85,119.1,NVIDIA GeForce RTX 3060 Laptop GPU
+2026-11-29T17:34:01,caformer,caformer_s36.sail_in22k_ft_in1k,D:\GroupProject\runs\stage2\caformer\best.pt,224,22,14,focal,16,2,val,0.8526,0.7659,0.8523,0.9454,37.26,25.69,68.5,NVIDIA GeForce RTX 3060 Laptop GPU

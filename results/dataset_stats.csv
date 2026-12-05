@@ -1,0 +1,4 @@
+split,stage1_images,stage1_teeth,stage2_images,teeth_Caries,teeth_Deep Caries,teeth_Periapical Lesion,teeth_Impacted
+train,422,12099,514,1556,375,104,416
+val,107,3014,120,382,83,38,124
+test,105,2982,121,323,109,25,104

@@ -1,0 +1,434 @@
+
+===== 2026-11-29 12:27:04.129383 | D:\GroupProject\.venv\Scripts\python.exe -u D:\GroupProject\02_train_stage1.py --model rfdetr --epochs 40 --batch_size 2 --grad_accum 8 =====
+[gpu] using CUDA:0 NVIDIA GeForce RTX 3060 Laptop GPU | torch 2.11.0+cu128 (CUDA 12.8) | VRAM free 5.0/6.0 GB
+[stage1] model=rfdetr variant=medium epochs=40 batch=2 img_size=None device=cuda
+W1129 12:27:20.770000 2860 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[2026-11-29 12:27:22] [INFO] rf-detr - File C:\Users\Admin\.roboflow\models\rf-detr-medium.pth already exists with correct MD5 hash.
+[2026-11-29 12:27:23] [INFO] rf-detr - File C:\Users\Admin\.roboflow\models\rf-detr-medium.pth already exists with correct MD5 hash.
+W1129 12:27:26.585000 2860 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[2026-11-29 12:27:27] [INFO] rf-detr - File C:\Users\Admin\.roboflow\models\rf-detr-medium.pth already exists with correct MD5 hash.
+[2026-11-29 12:27:29] [WARNING] rf-detr - Checkpoint has 90 classes but model is configured for 32. The detection head will be re-initialized to 32 classes.
+[2026-11-29 12:27:29] [WARNING] rf-detr - TensorBoard logging disabled: No module named 'tensorboard'. If using NumPy 2.x, ensure your TensorBoard installation is NumPy 2.0 compatible (the failure can originate from tensorboard.compat.tensorflow_stub). Install TensorBoard with: pip install tensorboard
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+D:\GroupProject\.venv\Lib\site-packages\lightning_fabric\loggers\csv_logs.py:268: Experiment logs directory D:\GroupProject\runs\stage1\rfdetr\ exists and is not empty. Previous log files in this directory will be deleted when the new ones are saved!
+[2026-11-29 12:27:29] [INFO] rf-detr - Building Roboflow train dataset with square resize at resolution 576
+[2026-11-29 12:27:29] [INFO] rf-detr - Using multi-scale training with square resize and scales: [736]
+loading annotations into memory...
+Done (t=0.04s)
+creating index...
+index created!
+[2026-11-29 12:27:29] [INFO] rf-detr - Building Roboflow val dataset with square resize at resolution 576
+[2026-11-29 12:27:29] [INFO] rf-detr - Using multi-scale training with square resize and scales: [736]
+loading annotations into memory...
+Done (t=0.01s)
+creating index...
+index created!
+D:\GroupProject\.venv\Lib\site-packages\pytorch_lightning\callbacks\model_checkpoint.py:881: Checkpoint directory D:\GroupProject\runs\stage1\rfdetr exists and is not empty.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+D:\GroupProject\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+W1129 12:27:35.137000 10244 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 12:27:37.046000 10244 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1129 12:27:42.690000 4780 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 12:27:44.592000 4780 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1129 12:27:50.204000 6528 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 12:27:52.234000 6528 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1129 12:27:58.061000 15804 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 12:28:00.110000 15804 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+D:\GroupProject\.venv\Lib\site-packages\pytorch_lightning\utilities\model_summary\model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+┌───┬─────────────┬──────────────┬────────┬───────┬───────┐
+│   │ Name        │ Type         │ Params │ Mode  │ FLOPs │
+├───┼─────────────┼──────────────┼────────┼───────┼───────┤
+│ 0 │ model       │ LWDETR       │ 33.5 M │ train │     0 │
+│ 1 │ criterion   │ SetCriterion │      0 │ train │     0 │
+│ 2 │ postprocess │ PostProcess  │      0 │ train │     0 │
+└───┴─────────────┴──────────────┴────────┴───────┴───────┘
+Trainable params: 33.5 M                                                       
+Non-trainable params: 0                                                        
+Total params: 33.5 M                                                           
+Total estimated model params size (MB): 133.915                                
+Modules in train mode: 483                                                     
+Modules in eval mode: 0                                                        
+Total FLOPs: 0                                                                 
+Seed set to 42
+D:\GroupProject\.venv\Lib\site-packages\rfdetr\models\_assignment.py:76: RuntimeWarning: Triton linear-assignment support is unavailable for this CUDA input; using SciPy on CPU.
+  assignment = torch_linear_assignment.batch_linear_assignment(stacked)
+W1129 12:29:08.670000 14432 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 12:29:10.744000 14432 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1129 12:29:15.021000 3860 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 12:29:17.055000 3860 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1129 12:29:21.294000 22700 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 12:29:23.295000 22700 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+W1129 12:29:27.528000 18128 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[2026-11-29 12:29:28] [INFO] rf-detr - Skipping validation-loss computation: compute_val_loss='auto' found no scheduler or callback monitoring 'val/loss', so no 'val/loss' metric is logged this run. Set compute_val_loss=True to log it every validation epoch (for example to read the curve from metrics.csv, TensorBoard, or Weights & Biases).
+W1129 12:29:29.585000 18128 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+            Val (ema) (Epoch 1/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.0388 │ 0.0786 │ 0.0301 │ 0.2912 │ 0.0990 │ 0.0724 │ 0.3693 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved. New best score: 0.039
+[2026-11-29 12:29:33] [INFO] rf-detr - Best EMA metric improved to 0.0388 (epoch 0)
+            Val (ema) (Epoch 2/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.1511 │ 0.2937 │ 0.1323 │ 0.4805 │ 0.3136 │ 0.2567 │ 0.4806 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.112 >= min_delta = 0.001. New best score: 0.151
+[2026-11-29 12:30:29] [INFO] rf-detr - Best EMA metric improved to 0.1511 (epoch 1)
+            Val (ema) (Epoch 3/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.2708 │ 0.5303 │ 0.2361 │ 0.5769 │ 0.4495 │ 0.3926 │ 0.5671 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.120 >= min_delta = 0.001. New best score: 0.271
+[2026-11-29 12:31:26] [INFO] rf-detr - Best EMA metric improved to 0.2708 (epoch 2)
+            Val (ema) (Epoch 4/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.3643 │ 0.7042 │ 0.3173 │ 0.6108 │ 0.6386 │ 0.5742 │ 0.7675 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.093 >= min_delta = 0.001. New best score: 0.364
+[2026-11-29 12:32:24] [INFO] rf-detr - Best EMA metric improved to 0.3643 (epoch 3)
+            Val (ema) (Epoch 5/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4100 │ 0.7915 │ 0.3600 │ 0.6232 │ 0.7151 │ 0.6772 │ 0.7915 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.046 >= min_delta = 0.001. New best score: 0.410
+[2026-11-29 12:33:22] [INFO] rf-detr - Best EMA metric improved to 0.4100 (epoch 4)
+            Val (ema) (Epoch 6/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4450 │ 0.8547 │ 0.3943 │ 0.6219 │ 0.7931 │ 0.7514 │ 0.8490 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.035 >= min_delta = 0.001. New best score: 0.445
+[2026-11-29 12:34:21] [INFO] rf-detr - Best EMA metric improved to 0.4450 (epoch 5)
+            Val (ema) (Epoch 7/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4630 │ 0.8794 │ 0.4161 │ 0.6343 │ 0.8187 │ 0.8051 │ 0.8405 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.018 >= min_delta = 0.001. New best score: 0.463
+[2026-11-29 12:35:19] [INFO] rf-detr - Best EMA metric improved to 0.4630 (epoch 6)
+            Val (ema) (Epoch 8/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4708 │ 0.8897 │ 0.4210 │ 0.6364 │ 0.8371 │ 0.8116 │ 0.8669 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.008 >= min_delta = 0.001. New best score: 0.471
+[2026-11-29 12:36:19] [INFO] rf-detr - Best EMA metric improved to 0.4708 (epoch 7)
+            Val (ema) (Epoch 9/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4812 │ 0.9071 │ 0.4413 │ 0.6407 │ 0.8613 │ 0.8378 │ 0.8876 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.010 >= min_delta = 0.001. New best score: 0.481
+[2026-11-29 12:37:18] [INFO] rf-detr - Best EMA metric improved to 0.4812 (epoch 8)
+           Val (ema) (Epoch 10/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4944 │ 0.9184 │ 0.4548 │ 0.6494 │ 0.8698 │ 0.8706 │ 0.8713 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.013 >= min_delta = 0.001. New best score: 0.494
+[2026-11-29 12:38:17] [INFO] rf-detr - Best EMA metric improved to 0.4944 (epoch 9)
+           Val (ema) (Epoch 11/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4950 │ 0.9227 │ 0.4598 │ 0.6471 │ 0.8775 │ 0.8749 │ 0.8817 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:39:17] [INFO] rf-detr - Best EMA metric improved to 0.4950 (epoch 10)
+           Val (ema) (Epoch 12/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4947 │ 0.9240 │ 0.4545 │ 0.6480 │ 0.8854 │ 0.8766 │ 0.8959 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 13/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.4990 │ 0.9254 │ 0.4639 │ 0.6529 │ 0.8857 │ 0.8692 │ 0.9045 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.005 >= min_delta = 0.001. New best score: 0.499
+[2026-11-29 12:41:14] [INFO] rf-detr - Best EMA metric improved to 0.4990 (epoch 12)
+           Val (ema) (Epoch 14/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5041 │ 0.9283 │ 0.4758 │ 0.6561 │ 0.8891 │ 0.8999 │ 0.8802 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.005 >= min_delta = 0.001. New best score: 0.504
+[2026-11-29 12:42:13] [INFO] rf-detr - Best EMA metric improved to 0.5041 (epoch 13)
+           Val (ema) (Epoch 15/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5049 │ 0.9303 │ 0.4727 │ 0.6536 │ 0.8920 │ 0.8977 │ 0.8877 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:43:12] [INFO] rf-detr - Best EMA metric improved to 0.5049 (epoch 14)
+           Val (ema) (Epoch 16/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5037 │ 0.9320 │ 0.4675 │ 0.6514 │ 0.8970 │ 0.8979 │ 0.8971 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 17/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5069 │ 0.9359 │ 0.4734 │ 0.6506 │ 0.9015 │ 0.8981 │ 0.9058 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.003 >= min_delta = 0.001. New best score: 0.507
+[2026-11-29 12:45:08] [INFO] rf-detr - Best EMA metric improved to 0.5069 (epoch 16)
+           Val (ema) (Epoch 18/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5074 │ 0.9384 │ 0.4703 │ 0.6520 │ 0.9007 │ 0.8957 │ 0.9066 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:46:07] [INFO] rf-detr - Best EMA metric improved to 0.5074 (epoch 17)
+           Val (ema) (Epoch 19/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5111 │ 0.9369 │ 0.4807 │ 0.6539 │ 0.9007 │ 0.9112 │ 0.8915 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.004 >= min_delta = 0.001. New best score: 0.511
+[2026-11-29 12:47:05] [INFO] rf-detr - Best EMA metric improved to 0.5111 (epoch 18)
+           Val (ema) (Epoch 20/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5118 │ 0.9377 │ 0.4830 │ 0.6544 │ 0.9013 │ 0.8977 │ 0.9057 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:48:03] [INFO] rf-detr - Best EMA metric improved to 0.5118 (epoch 19)
+           Val (ema) (Epoch 21/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5111 │ 0.9386 │ 0.4799 │ 0.6546 │ 0.9054 │ 0.9011 │ 0.9104 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 22/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5120 │ 0.9393 │ 0.4832 │ 0.6522 │ 0.9038 │ 0.8972 │ 0.9110 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:50:03] [INFO] rf-detr - Best EMA metric improved to 0.5120 (epoch 21)
+           Val (ema) (Epoch 23/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5132 │ 0.9408 │ 0.4863 │ 0.6519 │ 0.9066 │ 0.8930 │ 0.9212 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.002 >= min_delta = 0.001. New best score: 0.513
+[2026-11-29 12:51:01] [INFO] rf-detr - Best EMA metric improved to 0.5132 (epoch 22)
+           Val (ema) (Epoch 24/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5136 │ 0.9420 │ 0.4812 │ 0.6543 │ 0.9075 │ 0.9026 │ 0.9130 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:51:59] [INFO] rf-detr - Best EMA metric improved to 0.5136 (epoch 23)
+           Val (ema) (Epoch 25/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5146 │ 0.9417 │ 0.4860 │ 0.6542 │ 0.9077 │ 0.9135 │ 0.9028 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Metric __rfdetr_effective_map__ improved by 0.001 >= min_delta = 0.001. New best score: 0.515
+[2026-11-29 12:52:59] [INFO] rf-detr - Best EMA metric improved to 0.5146 (epoch 24)
+           Val (ema) (Epoch 26/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5152 │ 0.9431 │ 0.4860 │ 0.6561 │ 0.9109 │ 0.9100 │ 0.9126 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:53:57] [INFO] rf-detr - Best EMA metric improved to 0.5152 (epoch 25)
+           Val (ema) (Epoch 27/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5155 │ 0.9423 │ 0.4852 │ 0.6555 │ 0.9110 │ 0.9086 │ 0.9139 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+[2026-11-29 12:54:55] [INFO] rf-detr - Best EMA metric improved to 0.5155 (epoch 26)
+           Val (ema) (Epoch 28/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5144 │ 0.9413 │ 0.4839 │ 0.6533 │ 0.9114 │ 0.9082 │ 0.9151 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 29/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5139 │ 0.9422 │ 0.4823 │ 0.6554 │ 0.9135 │ 0.9116 │ 0.9158 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 30/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5139 │ 0.9421 │ 0.4829 │ 0.6548 │ 0.9136 │ 0.9141 │ 0.9136 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 31/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5140 │ 0.9437 │ 0.4802 │ 0.6531 │ 0.9145 │ 0.9129 │ 0.9166 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 32/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5141 │ 0.9442 │ 0.4779 │ 0.6512 │ 0.9126 │ 0.9095 │ 0.9164 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 33/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5145 │ 0.9436 │ 0.4841 │ 0.6534 │ 0.9145 │ 0.9147 │ 0.9149 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 34/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5147 │ 0.9426 │ 0.4841 │ 0.6517 │ 0.9143 │ 0.9109 │ 0.9182 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 35/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5129 │ 0.9424 │ 0.4833 │ 0.6527 │ 0.9135 │ 0.9131 │ 0.9144 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 36/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5137 │ 0.9449 │ 0.4831 │ 0.6512 │ 0.9142 │ 0.9074 │ 0.9215 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+           Val (ema) (Epoch 37/40) — Overall Metrics            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           mAP            ┃  mAR   ┃         F1 sweep         ┃
+┡━━━━━━━━┯━━━━━━━━┯━━━━━━━━╇━━━━━━━━╇━━━━━━━━┯━━━━━━━━┯━━━━━━━━┩
+│ 50:95  │   50   │   75   │  @500  │   F1   │  Prec  │ Recall │
+├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ 0.5135 │ 0.9424 │ 0.4806 │ 0.6542 │ 0.9150 │ 0.9194 │ 0.9113 │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Monitored metric __rfdetr_effective_map__ did not improve in the last 12 records. Best score: 0.515. Signaling Trainer to stop.
+[2026-11-29 13:04:46] [INFO] rf-detr - Best total checkpoint saved from EMA (regular=0.0000, ema=0.5155)
+[stage1] best weights: D:\GroupProject\runs\stage1\rfdetr\checkpoint_best_total.pth
+D:\GroupProject\.venv\Lib\site-packages\rfdetr\detr.py:930: FutureWarning: Use a size-specific class such as `RFDETRSmall` instead (see the migration guide).
+  getattr(variant_obj, "__name__", symbol): variant_obj
+D:\GroupProject\.venv\Lib\site-packages\rfdetr\detr.py:930: FutureWarning: The `RFDETRLargeDeprecated` was deprecated since v1.7.0. It will be removed in v2.0.0.
+  getattr(variant_obj, "__name__", symbol): variant_obj
+D:\GroupProject\.venv\Lib\site-packages\rfdetr\detr.py:930: FutureWarning: Use a size-specific segmentation class such as `RFDETRSegSmall` instead (see the migration guide).
+  getattr(variant_obj, "__name__", symbol): variant_obj
+[rfdetr] moving weights {'cpu'} -> cuda
+eval:   0%|          | 0/107 [00:00<?, ?it/s][2026-11-29 13:04:47] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).
+[rfdetr][warn] 3 predictions with out-of-range class ids dropped
+eval:   1%|          | 1/107 [00:02<04:29,  2.54s/it]eval:   3%|▎         | 3/107 [00:02<01:17,  1.35it/s]eval:   4%|▎         | 4/107 [00:02<00:55,  1.84it/s]eval:   5%|▍         | 5/107 [00:03<00:43,  2.35it/s]eval:   6%|▌         | 6/107 [00:03<00:35,  2.84it/s]eval:   7%|▋         | 7/107 [00:03<00:30,  3.29it/s]eval:   7%|▋         | 8/107 [00:03<00:27,  3.67it/s]eval:   8%|▊         | 9/107 [00:03<00:24,  3.98it/s]eval:   9%|▉         | 10/107 [00:04<00:22,  4.27it/s]eval:  10%|█         | 11/107 [00:04<00:21,  4.46it/s]eval:  11%|█         | 12/107 [00:04<00:19,  4.81it/s]eval:  12%|█▏        | 13/107 [00:04<00:18,  5.04it/s]eval:  13%|█▎        | 14/107 [00:04<00:17,  5.19it/s]eval:  14%|█▍        | 15/107 [00:05<00:17,  5.15it/s]eval:  15%|█▍        | 16/107 [00:05<00:17,  5.19it/s]eval:  16%|█▌        | 17/107 [00:05<00:17,  5.16it/s]eval:  17%|█▋        | 18/107 [00:05<00:16,  5.50it/s]eval:  18%|█▊        | 19/107 [00:05<00:14,  6.18it/s]eval:  19%|█▊        | 20/107 [00:05<00:14,  6.12it/s]eval:  21%|██        | 22/107 [00:06<00:12,  6.95it/s]eval:  21%|██▏       | 23/107 [00:06<00:11,  7.05it/s]eval:  22%|██▏       | 24/107 [00:06<00:11,  7.02it/s]eval:  23%|██▎       | 25/107 [00:06<00:11,  6.99it/s]eval:  24%|██▍       | 26/107 [00:06<00:11,  6.89it/s]eval:  25%|██▌       | 27/107 [00:06<00:12,  6.47it/s]eval:  26%|██▌       | 28/107 [00:06<00:11,  6.89it/s]eval:  27%|██▋       | 29/107 [00:07<00:11,  6.78it/s]eval:  28%|██▊       | 30/107 [00:07<00:10,  7.12it/s]eval:  29%|██▉       | 31/107 [00:07<00:10,  7.16it/s]eval:  30%|██▉       | 32/107 [00:07<00:09,  7.67it/s]eval:  31%|███       | 33/107 [00:07<00:10,  7.17it/s]eval:  32%|███▏      | 34/107 [00:07<00:09,  7.47it/s]eval:  34%|███▎      | 36/107 [00:07<00:08,  8.50it/s]eval:  35%|███▍      | 37/107 [00:08<00:09,  7.60it/s]eval:  36%|███▌      | 38/107 [00:08<00:09,  7.19it/s]eval:  36%|███▋      | 39/107 [00:08<00:09,  7.07it/s]eval:  37%|███▋      | 40/107 [00:08<00:09,  6.99it/s]eval:  38%|███▊      | 41/107 [00:08<00:09,  6.64it/s]eval:  39%|███▉      | 42/107 [00:08<00:09,  7.20it/s]eval:  41%|████      | 44/107 [00:09<00:07,  8.05it/s]eval:  42%|████▏     | 45/107 [00:09<00:08,  7.43it/s]eval:  43%|████▎     | 46/107 [00:09<00:08,  7.35it/s]eval:  44%|████▍     | 47/107 [00:09<00:08,  7.05it/s]eval:  45%|████▍     | 48/107 [00:09<00:08,  6.95it/s]eval:  46%|████▌     | 49/107 [00:09<00:08,  6.72it/s]eval:  47%|████▋     | 50/107 [00:10<00:08,  6.43it/s]eval:  48%|████▊     | 51/107 [00:10<00:08,  6.40it/s]eval:  49%|████▊     | 52/107 [00:10<00:08,  6.76it/s]eval:  50%|████▉     | 53/107 [00:10<00:07,  6.96it/s]eval:  50%|█████     | 54/107 [00:10<00:07,  6.65it/s]eval:  51%|█████▏    | 55/107 [00:10<00:07,  7.08it/s]eval:  52%|█████▏    | 56/107 [00:10<00:07,  6.83it/s]eval:  53%|█████▎    | 57/107 [00:11<00:07,  6.53it/s]eval:  54%|█████▍    | 58/107 [00:11<00:08,  6.02it/s]eval:  55%|█████▌    | 59/107 [00:11<00:08,  5.93it/s]eval:  56%|█████▌    | 60/107 [00:11<00:07,  6.11it/s]eval:  57%|█████▋    | 61/107 [00:11<00:07,  6.25it/s]eval:  58%|█████▊    | 62/107 [00:11<00:06,  6.52it/s]eval:  59%|█████▉    | 63/107 [00:12<00:06,  6.74it/s]eval:  60%|█████▉    | 64/107 [00:12<00:06,  6.95it/s]eval:  61%|██████    | 65/107 [00:12<00:05,  7.48it/s]eval:  62%|██████▏   | 66/107 [00:12<00:05,  6.90it/s]eval:  63%|██████▎   | 67/107 [00:12<00:05,  6.84it/s]eval:  64%|██████▎   | 68/107 [00:12<00:06,  6.48it/s]eval:  64%|██████▍   | 69/107 [00:12<00:05,  6.49it/s]eval:  65%|██████▌   | 70/107 [00:13<00:05,  6.49it/s]eval:  66%|██████▋   | 71/107 [00:13<00:05,  7.12it/s]eval:  67%|██████▋   | 72/107 [00:13<00:05,  6.87it/s]eval:  68%|██████▊   | 73/107 [00:13<00:04,  6.97it/s]eval:  69%|██████▉   | 74/107 [00:13<00:04,  6.71it/s]eval:  70%|███████   | 75/107 [00:13<00:04,  6.75it/s]eval:  71%|███████   | 76/107 [00:13<00:04,  6.50it/s]eval:  72%|███████▏  | 77/107 [00:14<00:04,  6.34it/s]eval:  73%|███████▎  | 78/107 [00:14<00:04,  7.05it/s]eval:  74%|███████▍  | 79/107 [00:14<00:03,  7.17it/s]eval:  75%|███████▍  | 80/107 [00:14<00:03,  6.95it/s]eval:  76%|███████▌  | 81/107 [00:14<00:03,  6.88it/s]eval:  77%|███████▋  | 82/107 [00:14<00:03,  6.69it/s]eval:  78%|███████▊  | 83/107 [00:14<00:03,  6.88it/s]eval:  79%|███████▊  | 84/107 [00:15<00:03,  6.57it/s]eval:  79%|███████▉  | 85/107 [00:15<00:03,  6.27it/s]eval:  80%|████████  | 86/107 [00:15<00:03,  6.34it/s]eval:  81%|████████▏ | 87/107 [00:15<00:03,  6.05it/s]eval:  82%|████████▏ | 88/107 [00:15<00:03,  6.03it/s]eval:  83%|████████▎ | 89/107 [00:15<00:03,  5.96it/s]eval:  84%|████████▍ | 90/107 [00:16<00:02,  5.93it/s]eval:  85%|████████▌ | 91/107 [00:16<00:02,  5.84it/s]eval:  86%|████████▌ | 92/107 [00:16<00:02,  6.17it/s]eval:  87%|████████▋ | 93/107 [00:16<00:02,  6.27it/s]eval:  88%|████████▊ | 94/107 [00:16<00:02,  6.09it/s]eval:  89%|████████▉ | 95/107 [00:16<00:02,  5.92it/s]eval:  90%|████████▉ | 96/107 [00:17<00:01,  6.02it/s]eval:  91%|█████████ | 97/107 [00:17<00:01,  6.12it/s]eval:  92%|█████████▏| 98/107 [00:17<00:01,  6.02it/s]eval:  93%|█████████▎| 100/107 [00:17<00:01,  6.72it/s]eval:  94%|█████████▍| 101/107 [00:17<00:00,  6.64it/s]eval:  95%|█████████▌| 102/107 [00:17<00:00,  7.18it/s]eval:  96%|█████████▋| 103/107 [00:18<00:00,  6.55it/s]eval:  97%|█████████▋| 104/107 [00:18<00:00,  6.29it/s]eval:  98%|█████████▊| 105/107 [00:18<00:00,  5.89it/s]eval:  99%|█████████▉| 106/107 [00:18<00:00,  5.77it/s]eval: 100%|██████████| 107/107 [00:18<00:00,  5.72it/s]                                                       
+     timestamp: 2026-11-29T13:05:12
+         model: rfdetr
+       variant: medium
+       weights: D:\GroupProject\runs\stage1\rfdetr\checkpoint_best_total.pth
+      img_size: None
+        epochs: 40
+    batch_size: 2
+         split: val
+         mAP50: 0.9405
+      mAP50_95: 0.5083
+     Precision: 0.7997
+        Recall: 0.9536
+            F1: 0.8699
+      Params_M: 33.48
+    Latency_ms: 53.5
+  train_minutes: 37.7
+           gpu: NVIDIA GeForce RTX 3060 Laptop GPU
+[log] appended results to D:\GroupProject\results\stage1_benchmark.csv

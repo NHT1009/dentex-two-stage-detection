@@ -1,0 +1,62 @@
+
+===== 2026-11-29 14:25:13.800151 | D:\GroupProject\.venv\Scripts\python.exe -u D:\GroupProject\03_train_stage2.py --model swinv2 --grad_ckpt --epochs 30 --batch_size 8 --grad_accum 4 =====
+[gpu] using CUDA:0 NVIDIA GeForce RTX 3060 Laptop GPU | torch 2.11.0+cu128 (CUDA 12.8) | VRAM free 5.0/6.0 GB
+[stage2] train class counts: {'Healthy': np.int64(5127), 'Caries': np.int64(4668), 'Deep Caries': np.int64(1125), 'Periapical Lesion': np.int64(312), 'Impacted': np.int64(1248)}
+[stage2] val   class counts: {'Healthy': np.int64(1191), 'Caries': np.int64(382), 'Deep Caries': np.int64(83), 'Periapical Lesion': np.int64(38), 'Impacted': np.int64(124)}
+[stage2] class weights (alpha): [0.487, 0.511, 1.04, 1.975, 0.987]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+D:\GroupProject\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Admin\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+D:\GroupProject\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Admin\.cache\huggingface\hub\models--timm--swinv2_base_window12to16_192to256.ms_in22k_ft_in1k. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+D:\GroupProject\03_train_stage2.py:263: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[stage2] ep   1 loss 0.3669 | val acc 0.6447 mF1 0.5311 wF1 0.6680 AUC 0.8796 (574s)
+[stage2] ep   2 loss 0.1976 | val acc 0.7745 mF1 0.6775 wF1 0.7801 AUC 0.9227 (551s)
+[stage2] ep   3 loss 0.1119 | val acc 0.8262 mF1 0.7199 wF1 0.8240 AUC 0.9363 (551s)
+[stage2] ep   4 loss 0.0746 | val acc 0.8212 mF1 0.7459 wF1 0.8229 AUC 0.9358 (549s)
+[stage2] ep   5 loss 0.0555 | val acc 0.8416 mF1 0.7708 wF1 0.8397 AUC 0.9433 (549s)
+[stage2] ep   6 loss 0.0403 | val acc 0.8036 mF1 0.7290 wF1 0.8114 AUC 0.9377 (548s)
+[stage2] ep   7 loss 0.0311 | val acc 0.8493 mF1 0.7515 wF1 0.8466 AUC 0.9370 (548s)
+[stage2] ep   8 loss 0.0270 | val acc 0.8311 mF1 0.7083 wF1 0.8265 AUC 0.9311 (547s)
+[stage2] ep   9 loss 0.0198 | val acc 0.8289 mF1 0.6845 wF1 0.8201 AUC 0.9325 (547s)
+[stage2] ep  10 loss 0.0153 | val acc 0.8498 mF1 0.7275 wF1 0.8443 AUC 0.9334 (546s)
+[stage2] ep  11 loss 0.0136 | val acc 0.8454 mF1 0.7396 wF1 0.8450 AUC 0.9368 (545s)
+[stage2] ep  12 loss 0.0107 | val acc 0.8553 mF1 0.7443 wF1 0.8466 AUC 0.9381 (545s)
+[stage2] ep  13 loss 0.0102 | val acc 0.8427 mF1 0.7396 wF1 0.8392 AUC 0.9413 (545s)
+[stage2] early stopping at epoch 13 (best epoch 5)
+                   precision    recall  f1-score   support
+
+          Healthy     0.8894    0.9118    0.9005      1191
+           Caries     0.6799    0.6728    0.6763       382
+      Deep Caries     0.7576    0.6024    0.6711        83
+Periapical Lesion     0.7931    0.6053    0.6866        38
+         Impacted     0.9194    0.9194    0.9194       124
+
+         accuracy                         0.8416      1818
+        macro avg     0.8079    0.7423    0.7708      1818
+     weighted avg     0.8394    0.8416    0.8397      1818
+
+
+     timestamp: 2026-11-29T16:25:02
+         model: swinv2
+     timm_name: swinv2_base_window12to16_192to256.ms_in22k_ft_in1k
+       weights: D:\GroupProject\runs\stage2\swinv2\best.pt
+      img_size: 256
+    epochs_run: 13
+    best_epoch: 5
+          loss: focal
+    batch_size: 8
+    grad_accum: 4
+         split: val
+      Accuracy: 0.8416
+      Macro_F1: 0.7708
+   Weighted_F1: 0.8397
+     Macro_AUC: 0.9433
+      Params_M: 86.9
+    Latency_ms: 39.85
+  train_minutes: 119.1
+           gpu: NVIDIA GeForce RTX 3060 Laptop GPU
+[log] appended results to D:\GroupProject\results\stage2_benchmark.csv

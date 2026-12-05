@@ -1,0 +1,4 @@
+model,timm_name,Accuracy,Macro_F1,Weighted_F1,Macro_AUC,Params_M,Latency_ms
+convnextv2,convnextv2_tiny.fcmae_ft_in22k_in1k,0.8439,0.7131,0.8612,0.9489,27.87,11.64
+swinv2,swinv2_base_window12to16_192to256.ms_in22k_ft_in1k,0.8734,0.709,0.8805,0.9553,86.9,39.85
+caformer,caformer_s36.sail_in22k_ft_in1k,0.8585,0.727,0.8721,0.9352,37.26,25.69

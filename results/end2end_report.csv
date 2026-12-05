@@ -1,0 +1,6 @@
+class,n_gt,AP50,AP50_95,Precision,Recall,F1,Recall_FDI_strict,Enumeration_Acc_abnormal_teeth,stage1_model,stage2_model,fdi_postprocess
+Caries,328,0.3971,0.2629,0.3499,0.4939,0.4096,0.4543,0.9539,dfine,swinv2,True
+Deep Caries,112,0.4695,0.271,0.6727,0.3304,0.4431,0.3125,0.9539,dfine,swinv2,True
+Periapical Lesion,25,0.4417,0.2581,0.4848,0.64,0.5517,0.56,0.9539,dfine,swinv2,True
+Impacted,104,0.8885,0.4843,0.844,0.8846,0.8638,0.8846,0.9539,dfine,swinv2,True
+MEAN (macro),569,0.5492,0.3191,0.5879,0.5872,0.5671,0.5528,0.9539,dfine,swinv2,True
